@@ -1,0 +1,17 @@
+version: "3"
+services:
+  osrm:
+    image: osrm/osrm-backend
+    container_name: osrm-northern-india
+    command: >
+      sh -c "
+        if [ ! -f /data/northern-zone-latest.osrm ]; then
+          echo 'Run the setup script first to prepare the OSM data.';
+          exit 1;
+        fi &&
+        osrm-routed --algorithm mld /data/northern-zone-latest.osrm
+      "
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/data
